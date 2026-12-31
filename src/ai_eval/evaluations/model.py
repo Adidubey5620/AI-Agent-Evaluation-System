@@ -1,0 +1,1 @@
+eval_model = "huggingface/HuggingFaceH4/zephyr-7b-beta"

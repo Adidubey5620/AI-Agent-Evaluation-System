@@ -1,5 +1,15 @@
 from dotenv import load_dotenv
-from langchain.chat_models import init_chat_model
+from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
 
 load_dotenv()
-model = init_chat_model(model="")
+
+
+class _ChatHuggingFace(ChatHuggingFace):
+    def bind_tools(self, tools, **kwargs):
+        kwargs.pop("tool_choice", None)
+        return super().bind_tools(tools, **kwargs)
+
+
+model = _ChatHuggingFace(
+    llm=HuggingFaceEndpoint(repo_id="zai-org/GLM-5.4")
+)
